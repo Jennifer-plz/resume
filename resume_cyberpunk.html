@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>彭李珍 · 产品经理</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=SF+Pro+Display:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: rgba(22, 22, 35, 0.6);
+      --bg-glass: rgba(255, 255, 255, 0.03);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.7);
+      --text-muted: rgba(255, 255, 255, 0.5);
+      --accent-purple: #a855f7;
+      --accent-cyan: #06b6d4;
+      --accent-glow: rgba(168, 85, 247, 0.3);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* 背景效果 */
+    .bg-grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(168, 85, 247, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .floating-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.15), transparent 70%);
+      top: -100px;
+      right: -100px;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.1), transparent 70%);
+      bottom: 20%;
+      left: -50px;
+      animation-delay: -10s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -30px) scale(1.1); }
+    }
+
+    /* 导航 */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10, 10, 15, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 120px 60px 80px;
+    }
+
+    .hero-content {
+      text-align: center;
+      max-width: 900px;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: 50px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+      backdrop-filter: blur(10px);
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.1); }
+      50% { box-shadow: 0 0 40px rgba(168, 85, 247, 0.2); }
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--accent-purple);
+      border-radius: 50%;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 80px);
+      font-weight: 700;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.8) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(18px, 3vw, 24px);
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+
+    .hero-subtitle .highlight {
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 600;
+    }
+
+    .hero-contact {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .contact-item:hover {
+      color: var(--accent-purple);
+      transform: translateY(-2px);
+    }
+
+    .contact-item svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Section Common */
+    section {
+      padding: 100px 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+      margin-bottom: 60px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border-subtle), transparent);
+    }
+
+    /* About Section */
+    .about {
+      background: var(--bg-secondary);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-intro {
+      font-size: 18px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+    }
+
+    .skills-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(20px);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(168, 85, 247, 0.3);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 60px rgba(168, 85, 247, 0.1);
+    }
+
+    .skill-card:hover::before {
+      opacity: 1;
+    }
+
+    .skill-icon {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    .skill-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .skill-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .skill-tag {
+      padding: 4px 12px;
+      background: rgba(168, 85, 247, 0.1);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: 20px;
+      font-size: 12px;
+      color: var(--accent-purple);
+      transition: all 0.3s ease;
+    }
+
+    .skill-tag:hover {
+      background: rgba(168, 85, 247, 0.2);
+      transform: scale(1.05);
+    }
+
+    /* Experience Section - Timeline */
+    .experience {
+      background: var(--bg-primary);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .company-block {
+      margin-bottom: 60px;
+    }
+
+    .company-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 40px;
+    }
+
+    .company-name {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .company-logo {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .company-title h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .company-title p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .company-period {
+      font-size: 14px;
+      color: var(--text-muted);
+      padding: 8px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+    }
+
+    /* Project Card - Full Content */
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(20px);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--accent-purple), var(--accent-cyan));
+    }
+
+    .project-card:hover {
+      transform: translateX(8px);
+      border-color: rgba(168, 85, 247, 0.3);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .project-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .project-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .project-badge {
+      padding: 4px 12px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(6, 182, 212, 0.2));
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-purple);
+    }
+
+    .project-period {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .project-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* AI Features Table */
+    .ai-section {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .ai-section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ai-section-title::before {
+      content: '🤖';
+    }
+
+    .ai-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .ai-table th {
+      text-align: left;
+      padding: 10px 12px;
+      background: rgba(168, 85, 247, 0.1);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .ai-table th:first-child {
+      border-radius: 8px 0 0 0;
+    }
+
+    .ai-table th:last-child {
+      border-radius: 0 8px 0 0;
+    }
+
+    .ai-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .ai-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ai-table .func-name {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .ai-table .func-value {
+      color: var(--accent-cyan);
+      font-weight: 500;
+    }
+
+    /* Work Content */
+    .work-content {
+      margin-bottom: 24px;
+    }
+
+    .work-section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-purple);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .work-list {
+      list-style: none;
+    }
+
+    .work-list li {
+      padding: 12px 0;
+      padding-left: 24px;
+      position: relative;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .work-list li:last-child {
+      border-bottom: none;
+    }
+
+    .work-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18px;
+      width: 8px;
+      height: 8px;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+      border-radius: 50%;
+    }
+
+    .work-list strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Results */
+    .results-section {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(6, 182, 212, 0.1));
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .results-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-purple);
+      margin-bottom: 16px;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .result-item {
+      text-align: center;
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+    }
+
+    .result-value {
+      font-size: 24px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .result-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Education Section */
+    .education {
+      background: var(--bg-secondary);
+    }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .edu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 32px;
+      backdrop-filter: blur(20px);
+      transition: all 0.4s ease;
+      position: relative;
+    }
+
+    .edu-card::after {
+      content: '';
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(6, 182, 212, 0.2));
+      border-radius: 50%;
+      filter: blur(15px);
+    }
+
+    .edu-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(168, 85, 247, 0.3);
+    }
+
+    .edu-degree {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-purple);
+      margin-bottom: 12px;
+    }
+
+    .edu-school {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .edu-major {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .edu-details {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .edu-highlight {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(6, 182, 212, 0.1);
+      border-radius: 20px;
+      margin: 4px 4px 4px 0;
+      font-size: 12px;
+      color: var(--accent-cyan);
+    }
+
+    /* Footer */
+    footer {
+      padding: 60px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .footer-text {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .footer-text .heart {
+      color: var(--accent-purple);
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    /* Scroll animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .edu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 16px 24px;
+      }
+      .nav-links {
+        display: none;
+      }
+      section {
+        padding: 60px 24px;
+      }
+      .hero {
+        padding: 100px 24px 60px;
+      }
+      .company-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .project-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .skills-container {
+        grid-template-columns: 1fr;
+      }
+      .hero-contact {
+        gap: 20px;
+      }
+      .results-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .ai-table {
+        font-size: 12px;
+      }
+      .ai-table th, .ai-table td {
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background -->
+  <div class="bg-grid"></div>
+  <div class="floating-orb orb-1"></div>
+  <div class="floating-orb orb-2"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-logo">Peng Lizhen</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>Open to Opportunities</span>
+      </div>
+      <h1>彭李珍</h1>
+      <p class="hero-subtitle">
+        <span class="highlight">4年产品经验</span> · 统计学硕士<br>
+        平台型产品经理 · AI产品化落地专家
+      </p>
+      <div class="hero-contact">
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          18558799106
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          18843189602@163.com
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          深圳
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="section-title">About Me</div>
+    <div class="about-grid">
+      <div class="about-intro">
+        <p>
+          4年产品经验，深耕<strong>B端平台型产品</strong>与<strong>AI产品化落地</strong>，
+          具备从0到1搭建复杂系统的完整能力。统计学硕士背景，擅长用数据分析驱动产品决策。
+        </p>
+        <p style="margin-top: 20px;">
+          主导过30+业务线接入项目，具备复杂跨团队协调与推动能力。在合同管理、数据中台、智能监控等领域有丰富实践经验。
+        </p>
+      </div>
+      <div class="skills-container">
+        <div class="skill-card reveal">
+          <div class="skill-icon">🤖</div>
+          <div class="skill-title">AI产品落地</div>
+          <div class="skill-desc">主导合同智能审查、模板推荐、表单抽取等AI功能全流程，具备AI能力评估、场景选型与效果验证经验</div>
+          <div class="skill-tags">
+            <span class="skill-tag">LLM</span>
+            <span class="skill-tag">RAG</span>
+            <span class="skill-tag">OCR/NLP</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">🏗️</div>
+          <div class="skill-title">平台化建设</div>
+          <div class="skill-desc">主导数据中台、合同管理平台等复杂系统架构设计与落地，具备平台化思维与规模化扩展经验</div>
+          <div class="skill-tags">
+            <span class="skill-tag">系统设计</span>
+            <span class="skill-tag">中台化</span>
+            <span class="skill-tag">API</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">📊</div>
+          <div class="skill-title">数据驱动</div>
+          <div class="skill-desc">统计学硕士背景，擅长用数据分析驱动产品决策，具备Python/SQL数据建模与分析能力</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">数据分析</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">🔗</div>
+          <div class="skill-title">跨域协同</div>
+          <div class="skill-desc">主导过30+业务线接入项目，具备复杂跨团队协调与推动能力，推动集团级系统上线</div>
+          <div class="skill-tags">
+            <span class="skill-tag">跨团队</span>
+            <span class="skill-tag">项目管理</span>
+            <span class="skill-tag">推动力</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="experience" id="experience">
+    <div class="section-title">Work Experience</div>
+
+    <!-- 顺丰科技 -->
+    <div class="company-block">
+      <div class="company-header">
+        <div class="company-name">
+          <div class="company-logo">顺</div>
+          <div class="company-title">
+            <h3>顺丰科技有限公司</h3>
+            <p>财经解决方案与研发中心 / 资金与风险产品研发组</p>
+          </div>
+        </div>
+        <span class="company-period">2022.04 – 至今 · 深圳</span>
+      </div>
+
+      <!-- 项目1: 集团合同管理平台 -->
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-title-row">
+            <h3 class="project-title">🚀 集团合同管理平台</h3>
+            <span class="project-badge">重点项目</span>
+          </div>
+          <span class="project-period">2025.07 – 至今</span>
+        </div>
+        <p class="project-subtitle">集团级合同管理平台建设，支撑30+业务线，覆盖合同全生命周期管理</p>
+
+        <!-- AI功能 -->
+        <div class="ai-section">
+          <div class="ai-section-title">AI功能建设（核心亮点）</div>
+          <table class="ai-table">
+            <thead>
+              <tr>
+                <th>AI功能</th>
+                <th>建设内容</th>
+                <th>业务价值</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="func-name">合同智能审查</td>
+                <td>设计"AI预审+人工复核"流程，覆盖条款风险识别、条款缺失提醒、修改建议生成</td>
+                <td class="func-value">法务审核效率提升60%+</td>
+              </tr>
+              <tr>
+                <td class="func-name">模板智能推荐</td>
+                <td>基于合同类型、合作方信息自动匹配最优模板，支持历史模板相似度推荐</td>
+                <td class="func-value">查找时间从30min降至秒级</td>
+              </tr>
+              <tr>
+                <td class="func-name">表单智能抽取</td>
+                <td>OCR+NLP自动识别扫描件/图片合同，关键字段自动提取入库</td>
+                <td class="func-value">人工录入工作量减少70%+</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 平台整体建设 -->
+        <div class="work-content">
+          <div class="work-section-title">平台整体建设</div>
+          <ul class="work-list">
+            <li><strong>流程标准化：</strong>统一30+业务线的合同签署审批流程，制定分级授权规则与合规审查标准，输出覆盖合同全生命周期的标准化操作规范</li>
+            <li><strong>数据标准化：</strong>构建统一的合同数据字典与分类体系，解决历史合同数据分散、口径不一致问题，为后续数据分析与AI应用奠定数据基础</li>
+            <li><strong>平台扩展设计：</strong>基于可配置化理念设计范本引擎与审批工作流，支持业务线按需自定义流程节点与字段；设计标准化API接口与统一权限体系，实现与ERP、财务系统的无缝对接</li>
+          </ul>
+        </div>
+
+        <!-- 成果 -->
+        <div class="results-section">
+          <div class="results-title">项目成果</div>
+          <div class="results-grid">
+            <div class="result-item">
+              <div class="result-value">30+</div>
+              <div class="result-label">业务线接入</div>
+            </div>
+            <div class="result-item">
+              <div class="result-value">1000+</div>
+              <div class="result-label">日均处理合同量</div>
+            </div>
+            <div class="result-item">
+              <div class="result-value">10万+</div>
+              <div class="result-label">合同资产沉淀</div>
+            </div>
+            <div class="result-item">
+              <div class="result-value">60%+</div>
+              <div class="result-label">法务审核效率提升</div>
+            </div>
+            <div class="result-item">
+              <div class="result-value">50%+</div>
+              <div class="result-label">人力成本释放</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 项目2: 运维数据中台 -->
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-title-row">
+            <h3 class="project-title">运维数据中台建设</h3>
+            <span class="project-badge">数据中台</span>
+          </div>
+          <span class="project-period">2024.10 – 2025.06</span>
+        </div>
+        <p class="project-subtitle">针对30+系统数据孤岛、取数效率低、数据标准缺失等痛点，从0到1构建运维统一数据底座</p>
+
+        <div class="work-content">
+          <ul class="work-list">
+            <li><strong>需求诊断与标准制定：</strong>主导跨30+系统的数据调研，识别核心数据域，建立主数据模型与统一数据清洗标准，解决历史"一数多源、口径混乱"问题</li>
+            <li><strong>治理机制落地：</strong>创新引入数据Owner责任制，将数据生产方、消费方纳入同一协作流程，明确权责边界，推动数据问题由"救火模式"转向"预防模式"</li>
+            <li><strong>工具化降本增效：</strong>设计并落地数据质量监控平台，支持1000+表自动化检测与质量晾晒看板，将数据质检从人工巡查转为系统自动预警</li>
+          </ul>
+        </div>
+
+        <div class="results-section">
+          <div class="results-title">项目成果</div>
+          <div class="results-grid">
+            <div class="result-item">
+              <div class="result-value">96%+</div>
+              <div class="result-label">主数据覆盖率</div>
+            </div>
+            <div class="result-item">
+              <div class="result-value">95%+</div>
+              <div class="result-label">数据质量达标率</div>
+            </div>
+            <div class="result-item">
+              <div class="result-value">60%+</div>
+              <div class="result-label">响应时效提升</div>
+            </div>
+            <div class="result-item">
+              <div class="result-value">70%+</div>
+              <div class="result-label">重复问题降低</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 项目3: 动态阈值告警 -->
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-title-row">
+            <h3 class="project-title">顺丰云动态阈值告警</h3>
+            <span class="project-badge">AI驱动</span>
+          </div>
+          <span class="project-period">2024.04 – 2024.10</span>
+        </div>
+        <p class="project-subtitle">传统固定阈值告警误报率高、依赖人工经验，主导AI化改造，实现运维告警智能决策</p>
+
+        <div class="work-content">
+          <ul class="work-list">
+            <li><strong>AI产品化设计：</strong>深入拆解业务指标特性（周期性、趋势性、突发性），联合算法团队完成阈值自动推荐、告警预演、动态阈值可视化三大功能的产品化定义与交互设计，确保模型能力可解释、可干预</li>
+            <li><strong>模型验证与迭代：</strong>设计A/B Test实验方案，对比智能告警与原有规则告警的准确率、及时率，推动两轮模型快速迭代；建立变更报备机制，有效控制模型上线风险</li>
+            <li><strong>推广运营闭环：</strong>沉淀20+核心指标的智能告警应用案例，以案例驱动用户教育，形成"培训→试用→反馈→优化"的用户运营闭环，推动规模化落地</li>
+          </ul>
+        </div>
+
+        <div class="results-section">
+          <div class="results-title">项目成果</div>
+          <div class="results-grid">
+            <div class="result-item">
+              <div class="result-value">13pp</div>
+              <div class="result-label">告警有效性提升</div>
+            </div>
+            <div class="result-item">
+              <div class="result-value">1000+</div>
+              <div class="result-label">监控指标覆盖</div>
+            </div>
+            <div class="result-item">
+              <div class="result-value">800+</div>
+              <div class="result-label">活跃用户</div>
+            </div>
+            <div class="result-item">
+              <div class="result-value">40%+</div>
+              <div class="result-label">值守成本降低</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 项目4: 稳定性数字化 -->
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-title-row">
+            <h3 class="project-title">系统稳定性数字化体系</h3>
+            <span class="project-badge">数字化</span>
+          </div>
+          <span class="project-period">2023.02 – 2024.03</span>
+        </div>
+        <p class="project-subtitle">运维稳定性管理依赖经验判断、协同靠线下沟通，主导从0到1搭建稳定性度量与管理平台</p>
+
+        <div class="work-content">
+          <ul class="work-list">
+            <li><strong>指标体系设计：</strong>基于"降发生率/降影响面"双维原则，系统梳理变更、容量、故障三大风险域，构建30+指标的稳定性评估模型，将抽象的"系统风险"转化为可量化的数字指标</li>
+            <li><strong>数据驱动建模：</strong>运用Python/SQL对历史故障样本进行深度分析，识别高频风险模式，输出数据接入与清洗方案，为指标模型提供可靠数据基础</li>
+            <li><strong>平台0-1落地：</strong>独立主导运维工作台产品设计，覆盖故障申报、处理、复盘全流程线上化；建设实时数据看板，推动运维决策从"拍脑袋"转向"看数据"</li>
+          </ul>
+        </div>
+
+        <div class="results-section">
+          <div class="results-title">项目成果</div>
+          <div class="results-grid">
+            <div class="result-item">
+              <div class="result-value">70%+</div>
+              <div class="result-label">系统异常率下降</div>
+            </div>
+            <div class="result-item">
+              <div class="result-value">45%</div>
+              <div class="result-label">MTTR缩短</div>
+            </div>
+            <div class="result-item">
+              <div class="result-value">90%+</div>
+              <div class="result-label">目标用户覆盖</div>
+            </div>
+            <div class="result-item">
+              <div class="result-value">60%+</div>
+              <div class="result-label">复盘效率提升</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 美团 -->
+    <div class="company-block">
+      <div class="company-header">
+        <div class="company-name">
+          <div class="company-logo">美</div>
+          <div class="company-title">
+            <h3>美团</h3>
+            <p>用户增长与运营部</p>
+          </div>
+        </div>
+        <span class="company-period">2021.05 – 2021.09 · 北京</span>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-title-row">
+            <h3 class="project-title">C端产品运营</h3>
+            <span class="project-badge">实习</span>
+          </div>
+          <span class="project-period">2021.05 – 2021.09</span>
+        </div>
+        <p class="project-subtitle">美团外卖用户增长团队，深入参与亿级用户平台的补贴策略与增长实验</p>
+
+        <div class="work-content">
+          <ul class="work-list">
+            <li><strong>增长实验设计：</strong>主导"天天神券-天降神券"模块的A/B实验方案设计与效果追踪，以数据驱动补贴ROI优化，实现UV提升18%、运营效率提升11%</li>
+            <li><strong>C端用户洞察：</strong>通过用户分层分析与行为数据挖掘，识别高转化用户特征，为补贴策略制定提供数据支撑</li>
+            <li><strong>跨部门协作：</strong>对接产品、技术、商家运营多团队，推动实验方案从需求到上线的快速落地</li>
+          </ul>
+        </div>
+
+        <div class="results-section">
+          <div class="results-title">项目成果</div>
+          <div class="results-grid">
+            <div class="result-item">
+              <div class="result-value">18%</div>
+              <div class="result-label">UV提升</div>
+            </div>
+            <div class="result-item">
+              <div class="result-value">11%</div>
+              <div class="result-label">运营效率提升</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="education" id="education">
+    <div class="section-title">Education</div>
+    
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-degree">硕士</div>
+        <div class="edu-school">福州大学 <span style="font-size: 12px; color: var(--text-muted); font-weight: 400;">211 · 双一流</span></div>
+        <div class="edu-major">应用统计学 · 数学与统计学院</div>
+        <div class="edu-details">
+          <span class="edu-highlight">GPA 4.29/5.00</span>
+          <span class="edu-highlight">综合排名第1</span>
+          <span class="edu-highlight">新生入学奖学金一等奖</span>
+          <span class="edu-highlight">学业奖学金二等奖</span>
+        </div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-degree">本科</div>
+        <div class="edu-school">吉林财经大学</div>
+        <div class="edu-major">统计学 · 统计学院</div>
+        <div class="edu-details">
+          <span class="edu-highlight">GPA 4.44/5.00</span>
+          <span class="edu-highlight">前5%</span>
+          <span class="edu-highlight">国家励志奖学金</span>
+          <span class="edu-highlight">三好学生</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p class="footer-text">
+      Designed with <span class="heart">♥</span> by 彭李珍 · 2026
+    </p>
+  </footer>
+
+  <script>
+    // Scroll reveal animation
+    const reveals = document.querySelectorAll('.reveal');
+    
+    const revealOnScroll = () => {
+      reveals.forEach((el, index) => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        const revealPoint = 150;
+        
+        if (elementTop < windowHeight - revealPoint) {
+          setTimeout(() => {
+            el.classList.add('active');
+          }, index * 80);
+        }
+      });
+    };
+
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    // Parallax effect
+    const orbs = document.querySelectorAll('.floating-orb');
+    
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      orbs.forEach((orb, index) => {
+        const speed = index === 0 ? 0.3 : 0.2;
+        orb.style.transform = `translateY(${scrolled * speed}px)`;
+      });
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
